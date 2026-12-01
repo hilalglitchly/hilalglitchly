@@ -6,6 +6,23 @@ const USERNAME = process.env.GITHUB_USERNAME || 'hilalglitchly';
 const MONO = "'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace";
 const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 
+// Unified Terminal / Neofetch CLI palette
+const T = {
+  bg: '#0d1117',
+  surface: '#0b1016',
+  border: '#1f3329',
+  divider: '#182920',
+  accent: '#3fb950',
+  accentBright: '#56d364',
+  pillBg: '#102419',
+  pillBorder: '#234a34',
+  track: '#18222c',
+  text: '#f0f6fc',
+  body: '#c9d1d9',
+  muted: '#8b949e',
+  dim: '#6e7681',
+};
+
 const QUERY = `
 query($login: String!) {
   user(login: $login) {
@@ -108,7 +125,7 @@ function aggregateLanguages(repos) {
   for (const repo of repos) {
     for (const edge of repo.languages?.edges || []) {
       const name = edge.node.name;
-      const color = edge.node.color || '#58a6ff';
+      const color = edge.node.color || T.accent;
       const prev = map.get(name) || { name, color, size: 0 };
       prev.size += edge.size;
       map.set(name, prev);
@@ -144,6 +161,31 @@ function badgeGlyph(lang) {
   return known[lang] || lang.slice(0, 2).toUpperCase();
 }
 
+function renderCardShell(id, height, title, cmd, rightLabel, withCursor = false) {
+  const titleX = 28;
+  const cmdX = titleX + Math.ceil(title.length * 8.6) + 22;
+  const cursorX = cmdX + Math.ceil(cmd.length * 7.25) + 6;
+  return `
+  <defs>
+    <radialGradient id="glow-${id}" cx="14%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="${T.accent}" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="${T.accent}" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="${T.bg}" stop-opacity="0"/>
+    </radialGradient>
+    ${withCursor ? `<style>@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } } .cursor { animation: blink 1.1s steps(1, end) infinite; }</style>` : ''}
+  </defs>
+  <rect x="1" y="1" width="838" height="${height - 2}" rx="12" fill="${T.bg}" stroke="${T.border}" stroke-width="1.2"/>
+  <rect x="1" y="1" width="838" height="${height - 2}" rx="12" fill="url(#glow-${id})"/>
+  <rect x="1" y="14" width="3.5" height="${height - 28}" rx="1.75" fill="${T.accent}" fill-opacity="0.85"/>
+
+  <text x="${titleX}" y="31" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="1.6" fill="${T.accent}">${esc(title)}</text>
+  <text x="${cmdX}" y="31" font-family="${MONO}" font-size="12" fill="${T.dim}">${esc(cmd)}</text>
+  ${withCursor ? `<rect class="cursor" x="${cursorX}" y="20" width="7" height="13" fill="${T.accent}"/>` : ''}
+  <text x="796" y="31" text-anchor="end" font-family="${MONO}" font-size="11.5" fill="${T.muted}">${esc(rightLabel)}</text>
+  <circle cx="812" cy="27" r="4" fill="${T.accent}" fill-opacity="0.9"/>
+  <line x1="22" y1="46" x2="818" y2="46" stroke="${T.divider}" stroke-width="1"/>`;
+}
+
 function renderAboutSvg(user, stats, avatarDataUri, latestRepoName) {
   const caption = [
     user.bio?.trim() ? `${user.bio.trim().replace(/\.$/, '')}.` : '',
@@ -172,42 +214,31 @@ function renderAboutSvg(user, stats, avatarDataUri, latestRepoName) {
     .map((s, idx) => {
       const x = 36 + idx * 200;
       return `
-    <g transform="translate(${x}, 202)">
-      <text x="0" y="34" font-family="${MONO}" font-size="28" font-weight="700" fill="#f0f6fc">${esc(s.value)}</text>
-      <text x="0" y="56" font-family="${MONO}" font-size="11" letter-spacing="1.4" fill="#8b949e">${esc(s.label)}</text>
+    <g transform="translate(${x}, 216)">
+      <text x="0" y="32" font-family="${MONO}" font-size="27" font-weight="700" fill="${T.text}">${esc(s.value)}</text>
+      <text x="0" y="54" font-family="${MONO}" font-size="11" letter-spacing="1.4" fill="${T.muted}">${esc(s.label)}</text>
     </g>`;
     })
     .join('');
 
-  const promptText = `${user.login}@github:~$`;
-  const cursorX = 112 + Math.ceil(promptText.length * 7.25) + 6;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="278" viewBox="0 0 840 278" role="img" aria-label="About ${esc(user.name || user.login)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="290" viewBox="0 0 840 290" role="img" aria-label="About ${esc(user.name || user.login)}">
+  ${renderCardShell('about', 190, '> ABOUT.SYS', `${user.login}@github:~$ neofetch`, 'online', true)}
   <defs>
-    <clipPath id="avatar-clip"><rect x="698" y="34" width="106" height="106" rx="4"/></clipPath>
-    <style>
-      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-      .cursor { animation: blink 1.1s steps(1, end) infinite; }
-    </style>
+    <clipPath id="avatar-clip"><rect x="698" y="64" width="102" height="102" rx="4"/></clipPath>
   </defs>
 
-  <!-- Main About Card -->
-  <rect x="1" y="1" width="838" height="176" rx="12" fill="#0d1117" stroke="#262f3b" stroke-width="1.2"/>
-  <text x="34" y="42" font-family="${MONO}" font-size="13" font-weight="600" letter-spacing="1.6" fill="#3fb950">&gt; ABOUT</text>
-  <text x="112" y="42" font-family="${MONO}" font-size="12" fill="#6e7681">${esc(promptText)}</text>
-  <rect class="cursor" x="${cursorX}" y="31" width="7" height="13" fill="#3fb950"/>
+  <text x="28" y="95" font-family="${SANS}" font-size="28" font-weight="800" fill="${T.text}">${esc(user.name || user.login)}</text>
+  <text x="28" y="125" font-family="${SANS}" font-size="14.5" fill="${T.body}">${esc(caption)}</text>
+  <text x="28" y="160" font-family="${MONO}" font-size="12" fill="${T.muted}">${esc(meta)}</text>
 
-  <text x="34" y="84" font-family="${SANS}" font-size="29" font-weight="800" fill="#f0f6fc">${esc(user.name || user.login)}</text>
-  <text x="34" y="114" font-family="${SANS}" font-size="14.5" fill="#c9d1d9">${esc(caption)}</text>
-  <text x="34" y="148" font-family="${MONO}" font-size="12" fill="#8b949e">${esc(meta)}</text>
+  <!-- Terminal-framed Avatar -->
+  <rect x="692" y="58" width="114" height="114" rx="6" fill="${T.surface}" stroke="${T.accent}" stroke-width="1.6"/>
+  <rect x="696" y="62" width="106" height="106" rx="4" fill="#161b22" stroke="${T.border}" stroke-width="1"/>
+  ${avatarDataUri ? `<image href="${avatarDataUri}" x="698" y="64" width="102" height="102" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)"/>` : ''}
 
-  <!-- Framed Avatar -->
-  <rect x="691" y="27" width="120" height="120" rx="6" fill="#0d1117" stroke="#f0f6fc" stroke-width="2.5"/>
-  <rect x="696" y="32" width="110" height="110" rx="4" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-  ${avatarDataUri ? `<image href="${avatarDataUri}" x="698" y="34" width="106" height="106" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)"/>` : ''}
-
-  <!-- Compact Stats Strip -->
-  <rect x="1" y="192" width="838" height="84" rx="12" fill="#0d1117" stroke="#262f3b" stroke-width="1.2"/>
+  <!-- Unified Stats Strip -->
+  <rect x="1" y="204" width="838" height="84" rx="12" fill="${T.bg}" stroke="${T.border}" stroke-width="1.2"/>
+  <rect x="1" y="216" width="3.5" height="60" rx="1.75" fill="${T.accent}" fill-opacity="0.85"/>
   ${statCols}
 </svg>`;
 }
@@ -215,23 +246,23 @@ function renderAboutSvg(user, stats, avatarDataUri, latestRepoName) {
 function renderDonut(edges, totalSize, cx, cy, r = 24) {
   const C = 2 * Math.PI * r;
   if (!totalSize || !edges.length) {
-    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#262f3b" stroke-width="6"/>`;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${T.border}" stroke-width="6"/>`;
   }
   let offset = 0;
   const topPct = Math.round((edges[0].size / totalSize) * 100);
   const arcs = edges
     .map((e) => {
       const seg = (e.size / totalSize) * C;
-      const arc = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${esc(e.node.color || '#58a6ff')}" stroke-width="6.5" stroke-dasharray="${seg.toFixed(2)} ${(C - seg).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"/>`;
+      const arc = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${esc(e.node.color || T.accent)}" stroke-width="6.5" stroke-dasharray="${seg.toFixed(2)} ${(C - seg).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"/>`;
       offset += seg;
       return arc;
     })
     .join('');
 
   return `
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1b2430" stroke-width="6.5"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${T.track}" stroke-width="6.5"/>
     ${arcs}
-    <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="700" fill="#58a6ff">${topPct}%</text>`;
+    <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="700" fill="${T.accentBright}">${topPct}%</text>`;
 }
 
 function renderProjectsSvg(repos) {
@@ -241,14 +272,14 @@ function renderProjectsSvg(repos) {
   const cardH = 152;
   const gapX = 18;
   const gapY = 16;
-  const height = 74 + rows * cardH + (rows - 1) * gapY + 22;
+  const height = 66 + rows * cardH + (rows - 1) * gapY + 22;
 
   const cards = shown
     .map((repo, i) => {
       const col = i % 2;
       const row = Math.floor(i / 2);
       const x = 23 + col * (cardW + gapX);
-      const y = 70 + row * (cardH + gapY);
+      const y = 64 + row * (cardH + gapY);
 
       const edges = repo.languages?.edges || [];
       const fallbackDesc = edges.length
@@ -266,8 +297,8 @@ function renderProjectsSvg(repos) {
           const w = Math.max(40, label.length * 7.2 + 18);
           if (pillX + w > 286) return '';
           const el = `<g transform="translate(${pillX}, 100)">
-            <rect width="${w.toFixed(0)}" height="20" rx="10" fill="#132234" stroke="#224565" stroke-width="1"/>
-            <text x="${(w / 2).toFixed(1)}" y="13.5" text-anchor="middle" font-family="${MONO}" font-size="10.5" fill="#58a6ff">${esc(label)}</text>
+            <rect width="${w.toFixed(0)}" height="20" rx="10" fill="${T.pillBg}" stroke="${T.pillBorder}" stroke-width="1"/>
+            <text x="${(w / 2).toFixed(1)}" y="13.5" text-anchor="middle" font-family="${MONO}" font-size="10.5" fill="${T.accentBright}">${esc(label)}</text>
           </g>`;
           pillX += w + 6;
           return el;
@@ -278,18 +309,18 @@ function renderProjectsSvg(repos) {
 
       return `
     <g transform="translate(${x}, ${y})">
-      <rect width="${cardW}" height="${cardH}" rx="10" fill="#0d131c" stroke="#1f354d" stroke-width="1.1"/>
-      <line x1="0" y1="30" x2="${cardW}" y2="30" stroke="#182738" stroke-width="1"/>
-      <circle cx="15" cy="15" r="2.5" fill="#58a6ff"/>
-      <text x="24" y="19" font-family="${MONO}" font-size="11" fill="#58a6ff">${esc(shortTitle)}</text>
-      <circle cx="${cardW - 15}" cy="15" r="4" fill="#3fb950" fill-opacity="0.85"/>
+      <rect width="${cardW}" height="${cardH}" rx="10" fill="${T.surface}" stroke="${T.border}" stroke-width="1.1"/>
+      <line x1="0" y1="30" x2="${cardW}" y2="30" stroke="${T.divider}" stroke-width="1"/>
+      <circle cx="15" cy="15" r="2.5" fill="${T.accent}"/>
+      <text x="24" y="19" font-family="${MONO}" font-size="11" fill="${T.muted}">${esc(shortTitle)}</text>
+      <circle cx="${cardW - 15}" cy="15" r="3.5" fill="${T.accent}" fill-opacity="0.85"/>
 
-      <text x="18" y="54" font-family="${MONO}" font-size="14.5" font-weight="700" fill="#79c0ff">${esc(shortTitle)} <tspan fill="#3fb950">_</tspan></text>
-      ${descLines.map((ln, li) => `<text x="18" y="${74 + li * 16}" font-family="${SANS}" font-size="12" fill="#9fb0c3">${esc(ln)}</text>`).join('')}
+      <text x="18" y="54" font-family="${MONO}" font-size="14.5" font-weight="700" fill="${T.text}">${esc(shortTitle)} <tspan fill="${T.accent}">_</tspan></text>
+      ${descLines.map((ln, li) => `<text x="18" y="${74 + li * 16}" font-family="${SANS}" font-size="12" fill="${T.body}">${esc(ln)}</text>`).join('')}
 
       ${pillsSvg}
 
-      <text x="18" y="138" font-family="${MONO}" font-size="11" fill="#8b949e">★ ${repo.stargazerCount}   updated ${esc(relativeTime(repo.pushedAt))}</text>
+      <text x="18" y="138" font-family="${MONO}" font-size="11" fill="${T.muted}">★ ${repo.stargazerCount}   updated ${esc(relativeTime(repo.pushedAt))}</text>
 
       ${renderDonut(edges, repo.languages?.totalSize || 0, cardW - 44, 82, 24)}
     </g>`;
@@ -297,53 +328,36 @@ function renderProjectsSvg(repos) {
     .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="${height}" viewBox="0 0 840 ${height}" role="img" aria-label="Featured Projects">
-  <defs>
-    <radialGradient id="term-glow" cx="16%" cy="14%" r="55%">
-      <stop offset="0%" stop-color="#1f6feb" stop-opacity="0.22"/>
-      <stop offset="45%" stop-color="#3fb950" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <rect x="1" y="1" width="838" height="${height - 2}" rx="12" fill="#0d1117" stroke="#22364d" stroke-width="1.2"/>
-  <rect x="1" y="1" width="838" height="${height - 2}" rx="12" fill="url(#term-glow)"/>
-
-  <text x="24" y="34" font-family="${MONO}" font-size="12.5" font-weight="700" letter-spacing="2" fill="#58a6ff">PROJECTS.LIST</text>
-  <text x="166" y="34" font-family="${MONO}" font-size="12" fill="#8b949e">./projects.sh --all</text>
-  <text x="816" y="34" text-anchor="end" font-family="${MONO}" font-size="12" fill="#8b949e">${repos.length} projects</text>
-  <line x1="23" y1="50" x2="817" y2="50" stroke="#1e344b" stroke-width="1"/>
-
+  ${renderCardShell('projects', height, '> PROJECTS.LIST', './projects.sh --all', `${repos.length} projects`)}
   ${cards}
 </svg>`;
 }
 
 function renderTechStackSvg(langs) {
   const rowH = 38;
-  const height = 70 + Math.max(1, langs.length) * rowH + 16;
+  const height = 74 + Math.max(1, langs.length) * rowH + 16;
   const trackX = 210;
   const trackW = 530;
   const maxPct = Math.max(...langs.map((l) => l.pct), 1);
 
   const rows = langs
     .map((l, idx) => {
-      const y = 74 + idx * rowH;
+      const y = 78 + idx * rowH;
       const fillW = Math.max(18, Math.round((l.pct / maxPct) * trackW));
       return `
     <g transform="translate(0, ${y})">
-      <rect x="30" y="-13" width="24" height="24" rx="5" fill="${esc(l.color)}" fill-opacity="0.2" stroke="${esc(l.color)}" stroke-width="1.2"/>
-      <text x="42" y="3" text-anchor="middle" font-family="${MONO}" font-size="10" font-weight="700" fill="${esc(l.color)}">${esc(badgeGlyph(l.name))}</text>
-      <text x="66" y="4" font-family="${SANS}" font-size="14" font-weight="700" fill="#f0f6fc">${esc(l.name)}</text>
-      <rect x="${trackX}" y="-7" width="${trackW}" height="14" rx="7" fill="#1e2530"/>
+      <rect x="28" y="-13" width="24" height="24" rx="5" fill="${esc(l.color)}" fill-opacity="0.2" stroke="${esc(l.color)}" stroke-width="1.2"/>
+      <text x="40" y="3" text-anchor="middle" font-family="${MONO}" font-size="10" font-weight="700" fill="${esc(l.color)}">${esc(badgeGlyph(l.name))}</text>
+      <text x="64" y="4" font-family="${SANS}" font-size="14" font-weight="700" fill="${T.text}">${esc(l.name)}</text>
+      <rect x="${trackX}" y="-7" width="${trackW}" height="14" rx="7" fill="${T.track}"/>
       <rect x="${trackX}" y="-7" width="${fillW}" height="14" rx="7" fill="${esc(l.color)}"/>
-      <text x="808" y="4" text-anchor="end" font-family="${MONO}" font-size="13" fill="#8b949e">${l.pct}%</text>
+      <text x="810" y="4" text-anchor="end" font-family="${MONO}" font-size="13" fill="${T.muted}">${l.pct}%</text>
     </g>`;
     })
     .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="${height}" viewBox="0 0 840 ${height}" role="img" aria-label="Tech Stack">
-  <rect x="1" y="1" width="838" height="${height - 2}" rx="12" fill="#0d1117" stroke="#262f3b" stroke-width="1.2"/>
-  <text x="30" y="38" font-family="${MONO}" font-size="12.5" font-weight="700" letter-spacing="1.8" fill="#3fb950">&gt; TECH STACK</text>
-  <text x="160" y="38" font-family="${MONO}" font-size="12" fill="#6e7681">cat ~/.languages --top=${langs.length}</text>
+  ${renderCardShell('stack', height, '> TECH.STACK', `cat ~/.languages --top=${langs.length}`, `top ${langs.length}`)}
   ${rows}
 </svg>`;
 }
@@ -360,8 +374,8 @@ function renderActivitySvg(calendar, streaks) {
 
   const cell = 14;
   const gap = 4;
-  const startX = 34;
-  const startY = 66;
+  const startX = 28;
+  const startY = 72;
 
   const cells = weeks
     .flatMap((w, wi) =>
@@ -375,29 +389,20 @@ function renderActivitySvg(calendar, streaks) {
     .join('');
 
   const rightX = 562;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="222" viewBox="0 0 840 222" role="img" aria-label="Contribution Activity">
-  <rect x="1" y="1" width="838" height="220" rx="12" fill="#0d1117" stroke="#262f3b" stroke-width="1.2"/>
-  <rect x="1" y="14" width="4" height="194" rx="2" fill="#3fb950"/>
-
-  <text x="34" y="40" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="2" fill="#3fb950">CONTRIBUTION ACTIVITY · 26 WEEKS</text>
-
-  <!-- Pixel checkerboard terminal glyph -->
-  <g transform="translate(778, 22)" fill="#8b949e">
-    <rect x="0" y="0" width="7" height="7"/><rect x="14" y="0" width="7" height="7"/><rect x="28" y="0" width="7" height="7"/>
-    <rect x="7" y="7" width="7" height="7"/><rect x="21" y="7" width="7" height="7"/>
-  </g>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="226" viewBox="0 0 840 226" role="img" aria-label="Contribution Activity">
+  ${renderCardShell('activity', 226, '> ACTIVITY.LOG', 'git log --weeks=26', '26 weeks')}
 
   ${cells}
 
-  <g transform="translate(${rightX}, 72)">
-    <text x="0" y="0" font-family="${MONO}" font-size="11" letter-spacing="1.4" fill="#8b949e">CURRENT STREAK</text>
-    <text x="0" y="24" font-family="${SANS}" font-size="22" font-weight="800" fill="#f0f6fc">${streaks.current} days</text>
+  <g transform="translate(${rightX}, 78)">
+    <text x="0" y="0" font-family="${MONO}" font-size="11" letter-spacing="1.4" fill="${T.muted}">CURRENT STREAK</text>
+    <text x="0" y="24" font-family="${MONO}" font-size="22" font-weight="700" fill="${T.text}">${streaks.current} days</text>
 
-    <text x="0" y="54" font-family="${MONO}" font-size="11" letter-spacing="1.4" fill="#8b949e">BEST STREAK</text>
-    <text x="0" y="78" font-family="${SANS}" font-size="22" font-weight="800" fill="#f0f6fc">${streaks.best} days</text>
+    <text x="0" y="54" font-family="${MONO}" font-size="11" letter-spacing="1.4" fill="${T.muted}">BEST STREAK</text>
+    <text x="0" y="78" font-family="${MONO}" font-size="22" font-weight="700" fill="${T.accentBright}">${streaks.best} days</text>
 
-    <text x="0" y="108" font-family="${MONO}" font-size="11" letter-spacing="1.4" fill="#8b949e">CONTRIBUTIONS THIS YEAR</text>
-    <text x="0" y="132" font-family="${SANS}" font-size="22" font-weight="800" fill="#f0f6fc">${calendar.totalContributions.toLocaleString('en-US')}</text>
+    <text x="0" y="108" font-family="${MONO}" font-size="11" letter-spacing="1.4" fill="${T.muted}">CONTRIBUTIONS THIS YEAR</text>
+    <text x="0" y="132" font-family="${MONO}" font-size="22" font-weight="700" fill="${T.text}">${calendar.totalContributions.toLocaleString('en-US')}</text>
   </g>
 </svg>`;
 }
@@ -520,7 +525,7 @@ async function main() {
   writeFileSync('assets/tech-stack.svg', renderTechStackSvg(langs));
   writeFileSync('assets/activity.svg', renderActivitySvg(cc.contributionCalendar, streaks));
   writeFileSync('README.md', renderReadme(user, repos));
-  console.log(`Generated 4 SVGs + README.md for ${user.login}`);
+  console.log(`Generated 4 unified SVGs + README.md for ${user.login}`);
 }
 
 main().catch((err) => {

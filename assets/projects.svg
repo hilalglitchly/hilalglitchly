@@ -1,131 +1,134 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="416" viewBox="0 0 840 416" role="img" aria-label="Featured Projects">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="408" viewBox="0 0 840 408" role="img" aria-label="Featured Projects">
+  
   <defs>
-    <radialGradient id="term-glow" cx="16%" cy="14%" r="55%">
-      <stop offset="0%" stop-color="#1f6feb" stop-opacity="0.22"/>
-      <stop offset="45%" stop-color="#3fb950" stop-opacity="0.06"/>
+    <radialGradient id="glow-projects" cx="14%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#3fb950" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#3fb950" stop-opacity="0.03"/>
       <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
     </radialGradient>
+    
   </defs>
+  <rect x="1" y="1" width="838" height="406" rx="12" fill="#0d1117" stroke="#1f3329" stroke-width="1.2"/>
+  <rect x="1" y="1" width="838" height="406" rx="12" fill="url(#glow-projects)"/>
+  <rect x="1" y="14" width="3.5" height="380" rx="1.75" fill="#3fb950" fill-opacity="0.85"/>
 
-  <rect x="1" y="1" width="838" height="414" rx="12" fill="#0d1117" stroke="#22364d" stroke-width="1.2"/>
-  <rect x="1" y="1" width="838" height="414" rx="12" fill="url(#term-glow)"/>
-
-  <text x="24" y="34" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="12.5" font-weight="700" letter-spacing="2" fill="#58a6ff">PROJECTS.LIST</text>
-  <text x="166" y="34" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="12" fill="#8b949e">./projects.sh --all</text>
-  <text x="816" y="34" text-anchor="end" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="12" fill="#8b949e">4 projects</text>
-  <line x1="23" y1="50" x2="817" y2="50" stroke="#1e344b" stroke-width="1"/>
-
+  <text x="28" y="31" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="1.6" fill="#3fb950">&gt; PROJECTS.LIST</text>
+  <text x="179" y="31" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="12" fill="#6e7681">./projects.sh --all</text>
   
-    <g transform="translate(23, 70)">
-      <rect width="388" height="152" rx="10" fill="#0d131c" stroke="#1f354d" stroke-width="1.1"/>
-      <line x1="0" y1="30" x2="388" y2="30" stroke="#182738" stroke-width="1"/>
-      <circle cx="15" cy="15" r="2.5" fill="#58a6ff"/>
-      <text x="24" y="19" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#58a6ff">SI_E-Learning_Programming</text>
-      <circle cx="373" cy="15" r="4" fill="#3fb950" fill-opacity="0.85"/>
+  <text x="796" y="31" text-anchor="end" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11.5" fill="#8b949e">4 projects</text>
+  <circle cx="812" cy="27" r="4" fill="#3fb950" fill-opacity="0.9"/>
+  <line x1="22" y1="46" x2="818" y2="46" stroke="#182920" stroke-width="1"/>
+  
+    <g transform="translate(23, 64)">
+      <rect width="388" height="152" rx="10" fill="#0b1016" stroke="#1f3329" stroke-width="1.1"/>
+      <line x1="0" y1="30" x2="388" y2="30" stroke="#182920" stroke-width="1"/>
+      <circle cx="15" cy="15" r="2.5" fill="#3fb950"/>
+      <text x="24" y="19" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#8b949e">SI_E-Learning_Programming</text>
+      <circle cx="373" cy="15" r="3.5" fill="#3fb950" fill-opacity="0.85"/>
 
-      <text x="18" y="54" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="14.5" font-weight="700" fill="#79c0ff">SI_E-Learning_Programming <tspan fill="#3fb950">_</tspan></text>
-      <text x="18" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0c3">E-FORVM — Mobile-First</text><text x="18" y="90" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0c3">Neo-Brutalist E-Learning LMS &amp;…</text>
+      <text x="18" y="54" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="14.5" font-weight="700" fill="#f0f6fc">SI_E-Learning_Programming <tspan fill="#3fb950">_</tspan></text>
+      <text x="18" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#c9d1d9">E-FORVM — Mobile-First</text><text x="18" y="90" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#c9d1d9">Neo-Brutalist E-Learning LMS &amp;…</text>
 
       <g transform="translate(18, 100)">
-            <rect width="90" height="20" rx="10" fill="#132234" stroke="#224565" stroke-width="1"/>
-            <text x="45.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#58a6ff">e-learning</text>
+            <rect width="90" height="20" rx="10" fill="#102419" stroke="#234a34" stroke-width="1"/>
+            <text x="45.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#56d364">e-learning</text>
           </g><g transform="translate(114, 100)">
-            <rect width="54" height="20" rx="10" fill="#132234" stroke="#224565" stroke-width="1"/>
-            <text x="27.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#58a6ff">forum</text>
+            <rect width="54" height="20" rx="10" fill="#102419" stroke="#234a34" stroke-width="1"/>
+            <text x="27.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#56d364">forum</text>
           </g><g transform="translate(174, 100)">
-            <rect width="68" height="20" rx="10" fill="#132234" stroke="#224565" stroke-width="1"/>
-            <text x="34.2" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#58a6ff">laravel</text>
+            <rect width="68" height="20" rx="10" fill="#102419" stroke="#234a34" stroke-width="1"/>
+            <text x="34.2" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#56d364">laravel</text>
           </g>
 
       <text x="18" y="138" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#8b949e">★ 0   updated 3d ago</text>
 
       
-    <circle cx="344" cy="82" r="24" fill="none" stroke="#1b2430" stroke-width="6.5"/>
+    <circle cx="344" cy="82" r="24" fill="none" stroke="#18222c" stroke-width="6.5"/>
     <circle cx="344" cy="82" r="24" fill="none" stroke="#e34c26" stroke-width="6.5" stroke-dasharray="60.15 90.65" stroke-dashoffset="0.00" transform="rotate(-90 344 82)"/><circle cx="344" cy="82" r="24" fill="none" stroke="#f7523f" stroke-width="6.5" stroke-dasharray="42.41 108.39" stroke-dashoffset="-60.15" transform="rotate(-90 344 82)"/><circle cx="344" cy="82" r="24" fill="none" stroke="#4F5D95" stroke-width="6.5" stroke-dasharray="35.36 115.44" stroke-dashoffset="-102.55" transform="rotate(-90 344 82)"/><circle cx="344" cy="82" r="24" fill="none" stroke="#663399" stroke-width="6.5" stroke-dasharray="9.10 141.70" stroke-dashoffset="-137.91" transform="rotate(-90 344 82)"/><circle cx="344" cy="82" r="24" fill="none" stroke="#f1e05a" stroke-width="6.5" stroke-dasharray="2.00 148.80" stroke-dashoffset="-147.01" transform="rotate(-90 344 82)"/><circle cx="344" cy="82" r="24" fill="none" stroke="#3572A5" stroke-width="6.5" stroke-dasharray="1.47 149.33" stroke-dashoffset="-149.01" transform="rotate(-90 344 82)"/>
-    <text x="344" y="86" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11.5" font-weight="700" fill="#58a6ff">40%</text>
+    <text x="344" y="86" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11.5" font-weight="700" fill="#56d364">40%</text>
     </g>
-    <g transform="translate(429, 70)">
-      <rect width="388" height="152" rx="10" fill="#0d131c" stroke="#1f354d" stroke-width="1.1"/>
-      <line x1="0" y1="30" x2="388" y2="30" stroke="#182738" stroke-width="1"/>
-      <circle cx="15" cy="15" r="2.5" fill="#58a6ff"/>
-      <text x="24" y="19" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#58a6ff">Unilak-Mart</text>
-      <circle cx="373" cy="15" r="4" fill="#3fb950" fill-opacity="0.85"/>
+    <g transform="translate(429, 64)">
+      <rect width="388" height="152" rx="10" fill="#0b1016" stroke="#1f3329" stroke-width="1.1"/>
+      <line x1="0" y1="30" x2="388" y2="30" stroke="#182920" stroke-width="1"/>
+      <circle cx="15" cy="15" r="2.5" fill="#3fb950"/>
+      <text x="24" y="19" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#8b949e">Unilak-Mart</text>
+      <circle cx="373" cy="15" r="3.5" fill="#3fb950" fill-opacity="0.85"/>
 
-      <text x="18" y="54" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="14.5" font-weight="700" fill="#79c0ff">Unilak-Mart <tspan fill="#3fb950">_</tspan></text>
-      <text x="18" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0c3">TypeScript · PLpgSQL · CSS</text><text x="18" y="90" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0c3">repository.</text>
+      <text x="18" y="54" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="14.5" font-weight="700" fill="#f0f6fc">Unilak-Mart <tspan fill="#3fb950">_</tspan></text>
+      <text x="18" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#c9d1d9">TypeScript · PLpgSQL · CSS</text><text x="18" y="90" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#c9d1d9">repository.</text>
 
       <g transform="translate(18, 100)">
-            <rect width="90" height="20" rx="10" fill="#132234" stroke="#224565" stroke-width="1"/>
-            <text x="45.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#58a6ff">typescript</text>
+            <rect width="90" height="20" rx="10" fill="#102419" stroke="#234a34" stroke-width="1"/>
+            <text x="45.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#56d364">typescript</text>
           </g><g transform="translate(114, 100)">
-            <rect width="68" height="20" rx="10" fill="#132234" stroke="#224565" stroke-width="1"/>
-            <text x="34.2" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#58a6ff">plpgsql</text>
+            <rect width="68" height="20" rx="10" fill="#102419" stroke="#234a34" stroke-width="1"/>
+            <text x="34.2" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#56d364">plpgsql</text>
           </g><g transform="translate(188.4, 100)">
-            <rect width="40" height="20" rx="10" fill="#132234" stroke="#224565" stroke-width="1"/>
-            <text x="20.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#58a6ff">css</text>
+            <rect width="40" height="20" rx="10" fill="#102419" stroke="#234a34" stroke-width="1"/>
+            <text x="20.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#56d364">css</text>
           </g>
 
       <text x="18" y="138" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#8b949e">★ 0   updated 8d ago</text>
 
       
-    <circle cx="344" cy="82" r="24" fill="none" stroke="#1b2430" stroke-width="6.5"/>
+    <circle cx="344" cy="82" r="24" fill="none" stroke="#18222c" stroke-width="6.5"/>
     <circle cx="344" cy="82" r="24" fill="none" stroke="#3178c6" stroke-width="6.5" stroke-dasharray="130.85 19.94" stroke-dashoffset="0.00" transform="rotate(-90 344 82)"/><circle cx="344" cy="82" r="24" fill="none" stroke="#336790" stroke-width="6.5" stroke-dasharray="13.51 137.29" stroke-dashoffset="-130.85" transform="rotate(-90 344 82)"/><circle cx="344" cy="82" r="24" fill="none" stroke="#663399" stroke-width="6.5" stroke-dasharray="4.87 145.93" stroke-dashoffset="-144.36" transform="rotate(-90 344 82)"/><circle cx="344" cy="82" r="24" fill="none" stroke="#f1e05a" stroke-width="6.5" stroke-dasharray="1.57 149.23" stroke-dashoffset="-149.23" transform="rotate(-90 344 82)"/>
-    <text x="344" y="86" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11.5" font-weight="700" fill="#58a6ff">87%</text>
+    <text x="344" y="86" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11.5" font-weight="700" fill="#56d364">87%</text>
     </g>
-    <g transform="translate(23, 238)">
-      <rect width="388" height="152" rx="10" fill="#0d131c" stroke="#1f354d" stroke-width="1.1"/>
-      <line x1="0" y1="30" x2="388" y2="30" stroke="#182738" stroke-width="1"/>
-      <circle cx="15" cy="15" r="2.5" fill="#58a6ff"/>
-      <text x="24" y="19" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#58a6ff">Lightweight-Bookmark</text>
-      <circle cx="373" cy="15" r="4" fill="#3fb950" fill-opacity="0.85"/>
+    <g transform="translate(23, 232)">
+      <rect width="388" height="152" rx="10" fill="#0b1016" stroke="#1f3329" stroke-width="1.1"/>
+      <line x1="0" y1="30" x2="388" y2="30" stroke="#182920" stroke-width="1"/>
+      <circle cx="15" cy="15" r="2.5" fill="#3fb950"/>
+      <text x="24" y="19" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#8b949e">Lightweight-Bookmark</text>
+      <circle cx="373" cy="15" r="3.5" fill="#3fb950" fill-opacity="0.85"/>
 
-      <text x="18" y="54" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="14.5" font-weight="700" fill="#79c0ff">Lightweight-Bookmark <tspan fill="#3fb950">_</tspan></text>
-      <text x="18" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0c3">JavaScript · CSS · HTML</text><text x="18" y="90" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0c3">repository.</text>
+      <text x="18" y="54" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="14.5" font-weight="700" fill="#f0f6fc">Lightweight-Bookmark <tspan fill="#3fb950">_</tspan></text>
+      <text x="18" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#c9d1d9">JavaScript · CSS · HTML</text><text x="18" y="90" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#c9d1d9">repository.</text>
 
       <g transform="translate(18, 100)">
-            <rect width="90" height="20" rx="10" fill="#132234" stroke="#224565" stroke-width="1"/>
-            <text x="45.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#58a6ff">javascript</text>
+            <rect width="90" height="20" rx="10" fill="#102419" stroke="#234a34" stroke-width="1"/>
+            <text x="45.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#56d364">javascript</text>
           </g><g transform="translate(114, 100)">
-            <rect width="40" height="20" rx="10" fill="#132234" stroke="#224565" stroke-width="1"/>
-            <text x="20.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#58a6ff">css</text>
+            <rect width="40" height="20" rx="10" fill="#102419" stroke="#234a34" stroke-width="1"/>
+            <text x="20.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#56d364">css</text>
           </g><g transform="translate(160, 100)">
-            <rect width="47" height="20" rx="10" fill="#132234" stroke="#224565" stroke-width="1"/>
-            <text x="23.4" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#58a6ff">html</text>
+            <rect width="47" height="20" rx="10" fill="#102419" stroke="#234a34" stroke-width="1"/>
+            <text x="23.4" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#56d364">html</text>
           </g>
 
       <text x="18" y="138" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#8b949e">★ 0   updated 15d ago</text>
 
       
-    <circle cx="344" cy="82" r="24" fill="none" stroke="#1b2430" stroke-width="6.5"/>
+    <circle cx="344" cy="82" r="24" fill="none" stroke="#18222c" stroke-width="6.5"/>
     <circle cx="344" cy="82" r="24" fill="none" stroke="#f1e05a" stroke-width="6.5" stroke-dasharray="97.55 53.24" stroke-dashoffset="0.00" transform="rotate(-90 344 82)"/><circle cx="344" cy="82" r="24" fill="none" stroke="#663399" stroke-width="6.5" stroke-dasharray="38.05 112.74" stroke-dashoffset="-97.55" transform="rotate(-90 344 82)"/><circle cx="344" cy="82" r="24" fill="none" stroke="#e34c26" stroke-width="6.5" stroke-dasharray="15.19 135.61" stroke-dashoffset="-135.61" transform="rotate(-90 344 82)"/>
-    <text x="344" y="86" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11.5" font-weight="700" fill="#58a6ff">65%</text>
+    <text x="344" y="86" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11.5" font-weight="700" fill="#56d364">65%</text>
     </g>
-    <g transform="translate(429, 238)">
-      <rect width="388" height="152" rx="10" fill="#0d131c" stroke="#1f354d" stroke-width="1.1"/>
-      <line x1="0" y1="30" x2="388" y2="30" stroke="#182738" stroke-width="1"/>
-      <circle cx="15" cy="15" r="2.5" fill="#58a6ff"/>
-      <text x="24" y="19" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#58a6ff">Tugas-Mongodb-v1</text>
-      <circle cx="373" cy="15" r="4" fill="#3fb950" fill-opacity="0.85"/>
+    <g transform="translate(429, 232)">
+      <rect width="388" height="152" rx="10" fill="#0b1016" stroke="#1f3329" stroke-width="1.1"/>
+      <line x1="0" y1="30" x2="388" y2="30" stroke="#182920" stroke-width="1"/>
+      <circle cx="15" cy="15" r="2.5" fill="#3fb950"/>
+      <text x="24" y="19" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#8b949e">Tugas-Mongodb-v1</text>
+      <circle cx="373" cy="15" r="3.5" fill="#3fb950" fill-opacity="0.85"/>
 
-      <text x="18" y="54" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="14.5" font-weight="700" fill="#79c0ff">Tugas-Mongodb-v1 <tspan fill="#3fb950">_</tspan></text>
-      <text x="18" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0c3">HTML · JavaScript · Dockerfile</text><text x="18" y="90" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9fb0c3">repository.</text>
+      <text x="18" y="54" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="14.5" font-weight="700" fill="#f0f6fc">Tugas-Mongodb-v1 <tspan fill="#3fb950">_</tspan></text>
+      <text x="18" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#c9d1d9">HTML · JavaScript · Dockerfile</text><text x="18" y="90" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#c9d1d9">repository.</text>
 
       <g transform="translate(18, 100)">
-            <rect width="47" height="20" rx="10" fill="#132234" stroke="#224565" stroke-width="1"/>
-            <text x="23.4" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#58a6ff">html</text>
+            <rect width="47" height="20" rx="10" fill="#102419" stroke="#234a34" stroke-width="1"/>
+            <text x="23.4" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#56d364">html</text>
           </g><g transform="translate(70.8, 100)">
-            <rect width="90" height="20" rx="10" fill="#132234" stroke="#224565" stroke-width="1"/>
-            <text x="45.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#58a6ff">javascript</text>
+            <rect width="90" height="20" rx="10" fill="#102419" stroke="#234a34" stroke-width="1"/>
+            <text x="45.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#56d364">javascript</text>
           </g><g transform="translate(166.8, 100)">
-            <rect width="90" height="20" rx="10" fill="#132234" stroke="#224565" stroke-width="1"/>
-            <text x="45.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#58a6ff">dockerfile</text>
+            <rect width="90" height="20" rx="10" fill="#102419" stroke="#234a34" stroke-width="1"/>
+            <text x="45.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#56d364">dockerfile</text>
           </g>
 
       <text x="18" y="138" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#8b949e">★ 0   updated 1y ago</text>
 
       
-    <circle cx="344" cy="82" r="24" fill="none" stroke="#1b2430" stroke-width="6.5"/>
+    <circle cx="344" cy="82" r="24" fill="none" stroke="#18222c" stroke-width="6.5"/>
     <circle cx="344" cy="82" r="24" fill="none" stroke="#e34c26" stroke-width="6.5" stroke-dasharray="87.78 63.01" stroke-dashoffset="0.00" transform="rotate(-90 344 82)"/><circle cx="344" cy="82" r="24" fill="none" stroke="#f1e05a" stroke-width="6.5" stroke-dasharray="61.77 89.03" stroke-dashoffset="-87.78" transform="rotate(-90 344 82)"/><circle cx="344" cy="82" r="24" fill="none" stroke="#384d54" stroke-width="6.5" stroke-dasharray="1.24 149.55" stroke-dashoffset="-149.55" transform="rotate(-90 344 82)"/>
-    <text x="344" y="86" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11.5" font-weight="700" fill="#58a6ff">58%</text>
+    <text x="344" y="86" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11.5" font-weight="700" fill="#56d364">58%</text>
     </g>
 </svg>
