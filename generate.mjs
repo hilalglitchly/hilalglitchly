@@ -138,6 +138,32 @@ function aggregateLanguages(repos) {
     .map((l) => ({ ...l, pct: total ? Math.max(1, Math.round((l.size / total) * 100)) : 0 }));
 }
 
+const DEVICON_PATHS = {
+  HTML: 'html5/html5-original.svg',
+  TypeScript: 'typescript/typescript-original.svg',
+  Blade: 'laravel/laravel-original.svg',
+  PHP: 'php/php-original.svg',
+  CSS: 'css3/css3-original.svg',
+  JavaScript: 'javascript/javascript-original.svg',
+  Python: 'python/python-original.svg',
+  PLpgSQL: 'postgresql/postgresql-original.svg',
+  SQL: 'mysql/mysql-original.svg',
+  Vue: 'vuejs/vuejs-original.svg',
+  Dockerfile: 'docker/docker-original.svg',
+  Shell: 'bash/bash-original.svg',
+  Go: 'go/go-original.svg',
+  Rust: 'rust/rust-original.svg',
+  Java: 'java/java-original.svg',
+  'C++': 'cplusplus/cplusplus-original.svg',
+  'C#': 'csharp/csharp-original.svg',
+  Kotlin: 'kotlin/kotlin-original.svg',
+  Dart: 'dart/dart-original.svg',
+  Swift: 'swift/swift-original.svg',
+  Ruby: 'ruby/ruby-original.svg',
+  Svelte: 'svelte/svelte-original.svg',
+  Astro: 'astro/astro-original.svg',
+};
+
 function badgeGlyph(lang) {
   const known = {
     TypeScript: 'TS',
@@ -333,7 +359,7 @@ function renderProjectsSvg(repos) {
 </svg>`;
 }
 
-function renderTechStackSvg(langs) {
+function renderTechStackSvg(langs, iconMap = {}) {
   const rowH = 38;
   const height = 74 + Math.max(1, langs.length) * rowH + 16;
   const trackX = 210;
@@ -344,10 +370,13 @@ function renderTechStackSvg(langs) {
     .map((l, idx) => {
       const y = 78 + idx * rowH;
       const fillW = Math.max(18, Math.round((l.pct / maxPct) * trackW));
+      const iconEl = iconMap[l.name]
+        ? `<image href="${iconMap[l.name]}" x="28" y="-13" width="24" height="24"/>`
+        : `<rect x="28" y="-13" width="24" height="24" rx="5" fill="${esc(l.color)}" fill-opacity="0.2" stroke="${esc(l.color)}" stroke-width="1.2"/>
+      <text x="40" y="3" text-anchor="middle" font-family="${MONO}" font-size="10" font-weight="700" fill="${esc(l.color)}">${esc(badgeGlyph(l.name))}</text>`;
       return `
     <g transform="translate(0, ${y})">
-      <rect x="28" y="-13" width="24" height="24" rx="5" fill="${esc(l.color)}" fill-opacity="0.2" stroke="${esc(l.color)}" stroke-width="1.2"/>
-      <text x="40" y="3" text-anchor="middle" font-family="${MONO}" font-size="10" font-weight="700" fill="${esc(l.color)}">${esc(badgeGlyph(l.name))}</text>
+      ${iconEl}
       <text x="64" y="4" font-family="${SANS}" font-size="14" font-weight="700" fill="${T.text}">${esc(l.name)}</text>
       <rect x="${trackX}" y="-7" width="${trackW}" height="14" rx="7" fill="${T.track}"/>
       <rect x="${trackX}" y="-7" width="${fillW}" height="14" rx="7" fill="${esc(l.color)}"/>
@@ -446,12 +475,31 @@ function getToken() {
   throw new Error('Set GITHUB_TOKEN or login with gh CLI.');
 }
 
-async function fetchAvatarDataUri(url) {
-  const res = await fetch(url);
-  if (!res.ok) return '';
-  const type = res.headers.get('content-type') || 'image/jpeg';
-  const b64 = Buffer.from(await res.arrayBuffer()).toString('base64');
-  return `data:${type};base64,${b64}`;
+async function fetchDataUri(url, defaultMime = 'image/jpeg') {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return '';
+    const type = (res.headers.get('content-type') || defaultMime).split(';')[0].trim();
+    const b64 = Buffer.from(await res.arrayBuffer()).toString('base64');
+    return `data:${type};base64,${b64}`;
+  } catch {
+    return '';
+  }
+}
+
+async function fetchTechIcons(langs) {
+  const entries = await Promise.all(
+    langs.map(async (l) => {
+      const path = DEVICON_PATHS[l.name];
+      if (!path) return [l.name, ''];
+      const uri = await fetchDataUri(
+        `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${path}`,
+        'image/svg+xml'
+      );
+      return [l.name, uri];
+    })
+  );
+  return Object.fromEntries(entries.filter(([, uri]) => Boolean(uri)));
 }
 
 function runSelfTest() {
@@ -517,12 +565,15 @@ async function main() {
     repoCount: repos.length,
   };
   const langs = aggregateLanguages(repos);
-  const avatarDataUri = await fetchAvatarDataUri(user.avatarUrl);
+  const [avatarDataUri, iconMap] = await Promise.all([
+    fetchDataUri(user.avatarUrl, 'image/jpeg'),
+    fetchTechIcons(langs),
+  ]);
 
   mkdirSync('assets', { recursive: true });
   writeFileSync('assets/about.svg', renderAboutSvg(user, stats, avatarDataUri, repos[0]?.name));
   writeFileSync('assets/projects.svg', renderProjectsSvg(repos));
-  writeFileSync('assets/tech-stack.svg', renderTechStackSvg(langs));
+  writeFileSync('assets/tech-stack.svg', renderTechStackSvg(langs, iconMap));
   writeFileSync('assets/activity.svg', renderActivitySvg(cc.contributionCalendar, streaks));
   writeFileSync('README.md', renderReadme(user, repos));
   console.log(`Generated 4 unified SVGs + README.md for ${user.login}`);
