@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="276" viewBox="0 0 840 276" role="img" aria-label="Tech Stack">
+  <rect x="1" y="1" width="838" height="274" rx="12" fill="#0d1117" stroke="#262f3b" stroke-width="1.2"/>
+  <text x="30" y="38" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="12.5" font-weight="700" letter-spacing="1.8" fill="#3fb950">&gt; TECH STACK</text>
+  <text x="160" y="38" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="12" fill="#6e7681">cat ~/.languages --top=5</text>
+  
+    <g transform="translate(0, 74)">
+      <rect x="30" y="-13" width="24" height="24" rx="5" fill="#e34c26" fill-opacity="0.2" stroke="#e34c26" stroke-width="1.2"/>
+      <text x="42" y="3" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10" font-weight="700" fill="#e34c26">HT</text>
+      <text x="66" y="4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#f0f6fc">HTML</text>
+      <rect x="210" y="-7" width="530" height="14" rx="7" fill="#1e2530"/>
+      <rect x="210" y="-7" width="530" height="14" rx="7" fill="#e34c26"/>
+      <text x="808" y="4" text-anchor="end" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="13" fill="#8b949e">30%</text>
+    </g>
+    <g transform="translate(0, 112)">
+      <rect x="30" y="-13" width="24" height="24" rx="5" fill="#3178c6" fill-opacity="0.2" stroke="#3178c6" stroke-width="1.2"/>
+      <text x="42" y="3" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10" font-weight="700" fill="#3178c6">TS</text>
+      <text x="66" y="4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#f0f6fc">TypeScript</text>
+      <rect x="210" y="-7" width="530" height="14" rx="7" fill="#1e2530"/>
+      <rect x="210" y="-7" width="371" height="14" rx="7" fill="#3178c6"/>
+      <text x="808" y="4" text-anchor="end" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="13" fill="#8b949e">21%</text>
+    </g>
+    <g transform="translate(0, 150)">
+      <rect x="30" y="-13" width="24" height="24" rx="5" fill="#f7523f" fill-opacity="0.2" stroke="#f7523f" stroke-width="1.2"/>
+      <text x="42" y="3" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10" font-weight="700" fill="#f7523f">BL</text>
+      <text x="66" y="4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#f0f6fc">Blade</text>
+      <rect x="210" y="-7" width="530" height="14" rx="7" fill="#1e2530"/>
+      <rect x="210" y="-7" width="371" height="14" rx="7" fill="#f7523f"/>
+      <text x="808" y="4" text-anchor="end" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="13" fill="#8b949e">21%</text>
+    </g>
+    <g transform="translate(0, 188)">
+      <rect x="30" y="-13" width="24" height="24" rx="5" fill="#4F5D95" fill-opacity="0.2" stroke="#4F5D95" stroke-width="1.2"/>
+      <text x="42" y="3" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10" font-weight="700" fill="#4F5D95">PH</text>
+      <text x="66" y="4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#f0f6fc">PHP</text>
+      <rect x="210" y="-7" width="530" height="14" rx="7" fill="#1e2530"/>
+      <rect x="210" y="-7" width="300" height="14" rx="7" fill="#4F5D95"/>
+      <text x="808" y="4" text-anchor="end" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="13" fill="#8b949e">17%</text>
+    </g>
+    <g transform="translate(0, 226)">
+      <rect x="30" y="-13" width="24" height="24" rx="5" fill="#663399" fill-opacity="0.2" stroke="#663399" stroke-width="1.2"/>
+      <text x="42" y="3" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10" font-weight="700" fill="#663399">CS</text>
+      <text x="66" y="4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#f0f6fc">CSS</text>
+      <rect x="210" y="-7" width="530" height="14" rx="7" fill="#1e2530"/>
+      <rect x="210" y="-7" width="106" height="14" rx="7" fill="#663399"/>
+      <text x="808" y="4" text-anchor="end" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="13" fill="#8b949e">6%</text>
+    </g>
+</svg>
