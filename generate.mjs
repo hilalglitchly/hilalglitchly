@@ -433,6 +433,89 @@ function renderTechStackSvg(langs, iconMap = {}) {
 </svg>`;
 }
 
+function buildSnakePath(weeks) {
+  const targets = [];
+  weeks.forEach((w, c) => {
+    w.contributionDays.forEach((d, r) => {
+      if (d.contributionCount > 0) targets.push({ c, r });
+    });
+  });
+
+  const remaining = new Map(targets.map((t) => [`${t.c},${t.r}`, t]));
+  const eatStep = new Map();
+  const startR = targets.length ? targets[0].r : 0;
+  let curC = 0;
+  let curR = Math.min(startR, Math.max(0, (weeks[0]?.contributionDays.length || 1) - 1));
+
+  const path = [{ c: curC, r: curR }];
+  if (remaining.has(`${curC},${curR}`)) {
+    path.push({ c: curC, r: curR });
+    eatStep.set(`${curC},${curR}`, 1);
+    remaining.delete(`${curC},${curR}`);
+  }
+
+  while (remaining.size > 0) {
+    let bestTarget = null;
+    let bestScore = Infinity;
+    for (const t of remaining.values()) {
+      const dist = Math.abs(t.c - curC) + Math.abs(t.r - curR);
+      const score = dist + (t.c < curC ? 1.5 : 0);
+      if (score < bestScore) {
+        bestScore = score;
+        bestTarget = t;
+      }
+    }
+
+    while (curC !== bestTarget.c || curR !== bestTarget.r) {
+      // Move vertically before entering a shorter final week column so (curC, curR) stays in bounds
+      const nextC = curC + Math.sign(bestTarget.c - curC);
+      const nextColMaxR = (weeks[nextC]?.contributionDays.length || 7) - 1;
+      if (curC !== bestTarget.c && curR <= nextColMaxR) {
+        curC = nextC;
+      } else if (curR !== bestTarget.r) {
+        curR += Math.sign(bestTarget.r - curR);
+      } else {
+        curC = nextC;
+      }
+      path.push({ c: curC, r: curR });
+      const key = `${curC},${curR}`;
+      if (remaining.has(key)) {
+        eatStep.set(key, path.length - 1);
+        remaining.delete(key);
+      }
+    }
+  }
+
+  if (targets.length === 0) {
+    for (let c = 1; c < Math.min(26, weeks.length); c++) {
+      if (curR < weeks[c].contributionDays.length) {
+        curC = c;
+        path.push({ c: curC, r: curR });
+      }
+    }
+  }
+
+  for (let s = 0; s < 4; s++) {
+    const maxRHere = (weeks[curC]?.contributionDays.length || 1) - 1;
+    if (curC + 1 < weeks.length && curR < weeks[curC + 1].contributionDays.length) {
+      curC += 1;
+    } else if (curR + 1 <= maxRHere) {
+      curR += 1;
+    } else if (curR - 1 >= 0) {
+      curR -= 1;
+    }
+    path.push({ c: curC, r: curR });
+  }
+
+  const maxEat = Math.max(1, ...eatStep.values());
+  const minLen = Math.max(20, path.length + 5, Math.ceil(maxEat / 0.88) + 2);
+  while (path.length < minLen) {
+    path.push({ c: curC, r: curR });
+  }
+
+  return { path, eatStep };
+}
+
 function renderActivitySvg(calendar, streaks) {
   const weeks = calendar.weeks.slice(-26);
   const levelColors = {
@@ -445,25 +528,63 @@ function renderActivitySvg(calendar, streaks) {
 
   const cell = 14;
   const gap = 4;
+  const step = cell + gap;
   const startX = 28;
   const startY = 72;
+
+  const { path, eatStep } = buildSnakePath(weeks);
+  const L = path.length;
+  const dur = Math.max(9, Math.min(24, +(L * 0.11).toFixed(1)));
 
   const cells = weeks
     .flatMap((w, wi) =>
       w.contributionDays.map((d, di) => {
-        const x = startX + wi * (cell + gap);
-        const y = startY + di * (cell + gap);
+        const x = startX + wi * step;
+        const y = startY + di * step;
         const fill = levelColors[d.contributionLevel] || levelColors.NONE;
-        return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}"><title>${esc(d.date)}: ${d.contributionCount}</title></rect>`;
+        const eatIdx = eatStep.get(`${wi},${di}`);
+        const eatAnim =
+          eatIdx !== undefined && fill !== levelColors.NONE
+            ? `<animate attributeName="fill" values="${fill};${fill};${levelColors.NONE};${levelColors.NONE};${fill}" keyTimes="0;${((eatIdx - 0.35) / (L - 1)).toFixed(4)};${(eatIdx / (L - 1)).toFixed(4)};0.9600;1" dur="${dur}s" repeatCount="indefinite"/>`
+            : '';
+        return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}">${eatAnim}<title>${esc(d.date)}: ${d.contributionCount}</title></rect>`;
       })
     )
     .join('');
 
+  const segments = [
+    { lag: 4, size: 6, rx: 2, fill: '#006d32', opacity: 0.5, stroke: 'none' },
+    { lag: 3, size: 8, rx: 2, fill: '#26a641', opacity: 0.7, stroke: 'none' },
+    { lag: 2, size: 9.6, rx: 2.5, fill: '#26a641', opacity: 0.85, stroke: 'none' },
+    { lag: 1, size: 11, rx: 3, fill: '#39d353', opacity: 0.95, stroke: 'none' },
+    { lag: 0, size: 12.4, rx: 3.5, fill: '#e5e7eb', opacity: 1, stroke: '#39d353' },
+  ];
+
+  const snakeParts = segments
+    .map((seg) => {
+      const inset = +((cell - seg.size) / 2).toFixed(2);
+      const xs = path.map((_, i) => startX + path[Math.max(0, i - seg.lag)].c * step + inset).join(';');
+      const ys = path.map((_, i) => startY + path[Math.max(0, i - seg.lag)].r * step + inset).join(';');
+      const x0 = startX + path[0].c * step + inset;
+      const y0 = startY + path[0].r * step + inset;
+      const strokeAttr = seg.stroke !== 'none' ? ` stroke="${seg.stroke}" stroke-width="1.4"` : '';
+      return `<rect x="${x0}" y="${y0}" width="${seg.size}" height="${seg.size}" rx="${seg.rx}" fill="${seg.fill}" opacity="${seg.opacity}"${strokeAttr}>
+      <animate attributeName="x" values="${xs}" dur="${dur}s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="${ys}" dur="${dur}s" repeatCount="indefinite"/>
+    </rect>`;
+    })
+    .join('');
+
   const rightX = 562;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="226" viewBox="0 0 840 226" role="img" aria-label="Contribution Activity">
-  ${renderCardShell('activity', 226, '> ACTIVITY.LOG', 'git log --weeks=26', '26 weeks')}
+  ${renderCardShell('activity', 226, '> ACTIVITY.LOG', './snake.sh --weeks=26', '26 weeks')}
 
   ${cells}
+
+  <g opacity="1">
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.03;0.93;0.98" dur="${dur}s" repeatCount="indefinite"/>
+    ${snakeParts}
+  </g>
 
   <g transform="translate(${rightX}, 78)">
     <text x="0" y="0" font-family="${MONO}" font-size="11" letter-spacing="1.4" fill="${T.muted}">CURRENT STREAK</text>
@@ -648,6 +769,31 @@ function runSelfTest() {
 
   const hdrSvg = renderProjectsHeaderSvg(4);
   assert.ok(hdrSvg.includes('<animate attributeName="width"'));
+
+  const mockWeeks = [
+    {
+      contributionDays: [
+        { date: '2026-12-01', contributionCount: 3, contributionLevel: 'SECOND_QUARTILE' },
+        { date: '2026-12-02', contributionCount: 0, contributionLevel: 'NONE' },
+        { date: '2026-12-03', contributionCount: 5, contributionLevel: 'THIRD_QUARTILE' },
+      ],
+    },
+    {
+      contributionDays: [
+        { date: '2026-12-08', contributionCount: 0, contributionLevel: 'NONE' },
+        { date: '2026-12-09', contributionCount: 2, contributionLevel: 'FIRST_QUARTILE' },
+      ],
+    },
+  ];
+  const { path: sp, eatStep } = buildSnakePath(mockWeeks);
+  assert.equal(eatStep.size, 3);
+  for (let i = 1; i < sp.length; i++) {
+    assert.ok(Math.abs(sp[i].c - sp[i - 1].c) + Math.abs(sp[i].r - sp[i - 1].r) <= 1);
+    assert.ok(sp[i].r < mockWeeks[sp[i].c].contributionDays.length);
+  }
+  const actSvg = renderActivitySvg({ totalContributions: 10, weeks: mockWeeks }, { current: 1, best: 2 });
+  assert.ok(actSvg.includes('./snake.sh --weeks=26'));
+  assert.ok(actSvg.includes('attributeName="fill"'));
 
   const readme = renderReadme(
     { login: 'u', name: 'User', company: 'Unilak', location: 'ID', socialAccounts: { nodes: [{ provider: 'INSTAGRAM', url: 'https://instagram.com/x', displayName: '@x' }] } },
