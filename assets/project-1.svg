@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="156" viewBox="0 0 412 156" role="img" aria-label="SI_E-Learning_Programming">
+  <defs>
+    <radialGradient id="pglow-1" cx="14%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#9ca3af" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#111316" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      .pcursor { animation: blink 1.2s steps(1, end) infinite; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="410" height="154" rx="11" fill="#111316" stroke="#2e333b" stroke-width="1.2"/>
+  <rect x="1" y="1" width="410" height="154" rx="11" fill="url(#pglow-1)"/>
+  <rect x="1" y="14" width="3" height="128" rx="1.5" fill="#9ca3af" fill-opacity="0.8"/>
+
+  <line x1="12" y1="31" x2="400" y2="31" stroke="#23272e" stroke-width="1"/>
+  <circle cx="18" cy="16" r="2.5" fill="#9ca3af"/>
+  <text x="27" y="20" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#9ca3af">./SI_E-Learning_Programming</text>
+  <text x="384" y="20" text-anchor="end" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#3fb950">live</text>
+         
+  <circle cx="395" cy="16" r="3.2" fill="none" stroke="#3fb950" stroke-width="1.2" opacity="0">
+    <animate attributeName="r" values="3.2;8.2" dur="2.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.65;0" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="395" cy="16" r="3.2" fill="#3fb950">
+    <animate attributeName="opacity" values="1;0.45;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+
+  <text x="18" y="55" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="14.5" font-weight="700" fill="#f3f4f6">SI_E-Learning_Programming <tspan class="pcursor" fill="#e5e7eb">_</tspan></text>
+  <text x="18" y="75" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#d1d5db">E-FORVM — Full-stack Laravel 12 LMS,</text><text x="18" y="91" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#d1d5db">Reddit-style programming forum,…</text>
+
+  <g transform="translate(18, 102)">
+        <rect width="90" height="20" rx="10" fill="#1e2228" stroke="#383e48" stroke-width="1"/>
+        <text x="45.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#e5e7eb">e-learning</text>
+      </g><g transform="translate(114, 102)">
+        <rect width="54" height="20" rx="10" fill="#1e2228" stroke="#383e48" stroke-width="1"/>
+        <text x="27.0" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#e5e7eb">forum</text>
+      </g><g transform="translate(174, 102)">
+        <rect width="68" height="20" rx="10" fill="#1e2228" stroke="#383e48" stroke-width="1"/>
+        <text x="34.2" y="13.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="10.5" fill="#e5e7eb">laravel</text>
+      </g>
+
+  <text x="18" y="140" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" fill="#9ca3af">★ 0  ·  updated 1d ago  ·  MIT</text>
+
+  
+    <circle cx="366" cy="85" r="24" fill="none" stroke="#22262d" stroke-width="6.5"/>
+    <circle cx="366" cy="85" r="24" fill="none" stroke="#e34c26" stroke-width="6.5" stroke-dasharray="60.14 90.65" stroke-dashoffset="0.00" transform="rotate(-90 366 85)">
+      <animate attributeName="stroke-dasharray" from="0 150.80" to="60.14 90.65" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+      <animate attributeName="stroke-dashoffset" from="0" to="0.00" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+    </circle><circle cx="366" cy="85" r="24" fill="none" stroke="#f7523f" stroke-width="6.5" stroke-dasharray="42.41 108.39" stroke-dashoffset="-60.14" transform="rotate(-90 366 85)">
+      <animate attributeName="stroke-dasharray" from="0 150.80" to="42.41 108.39" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+      <animate attributeName="stroke-dashoffset" from="0" to="-60.14" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+    </circle><circle cx="366" cy="85" r="24" fill="none" stroke="#4F5D95" stroke-width="6.5" stroke-dasharray="35.36 115.44" stroke-dashoffset="-102.55" transform="rotate(-90 366 85)">
+      <animate attributeName="stroke-dasharray" from="0 150.80" to="35.36 115.44" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+      <animate attributeName="stroke-dashoffset" from="0" to="-102.55" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+    </circle><circle cx="366" cy="85" r="24" fill="none" stroke="#663399" stroke-width="6.5" stroke-dasharray="9.10 141.70" stroke-dashoffset="-137.91" transform="rotate(-90 366 85)">
+      <animate attributeName="stroke-dasharray" from="0 150.80" to="9.10 141.70" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+      <animate attributeName="stroke-dashoffset" from="0" to="-137.91" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+    </circle><circle cx="366" cy="85" r="24" fill="none" stroke="#f1e05a" stroke-width="6.5" stroke-dasharray="2.00 148.80" stroke-dashoffset="-147.01" transform="rotate(-90 366 85)">
+      <animate attributeName="stroke-dasharray" from="0 150.80" to="2.00 148.80" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+      <animate attributeName="stroke-dashoffset" from="0" to="-147.01" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+    </circle><circle cx="366" cy="85" r="24" fill="none" stroke="#3572A5" stroke-width="6.5" stroke-dasharray="1.47 149.33" stroke-dashoffset="-149.01" transform="rotate(-90 366 85)">
+      <animate attributeName="stroke-dasharray" from="0 150.80" to="1.47 149.33" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+      <animate attributeName="stroke-dashoffset" from="0" to="-149.01" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+    </circle>
+    <text x="366" y="89" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11.5" font-weight="700" fill="#e5e7eb">40%</text>
+</svg>

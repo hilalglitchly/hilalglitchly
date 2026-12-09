@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 
 const USERNAME = process.env.GITHUB_USERNAME || 'hilalglitchly';
 const MONO = "'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace";
@@ -14,6 +14,7 @@ const T = {
   divider: '#23272e',
   accent: '#9ca3af',
   accentBright: '#e5e7eb',
+  online: '#3fb950',
   pillBg: '#1e2228',
   pillBorder: '#383e48',
   track: '#22262d',
@@ -26,13 +27,15 @@ const T = {
 const QUERY = `
 query($login: String!) {
   user(login: $login) {
-    login name bio company location
+    login name bio company location websiteUrl twitterUsername
     avatarUrl(size: 160)
     followers { totalCount }
+    socialAccounts(first: 8) { nodes { provider url displayName } }
     repositories(first: 20, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
       totalCount
       nodes {
-        name description url stargazerCount pushedAt
+        name description homepageUrl url stargazerCount pushedAt
+        licenseInfo { spdxId }
         repositoryTopics(first: 5) { nodes { topic { name } } }
         languages(first: 6, orderBy: {field: SIZE, direction: DESC}) {
           totalSize
@@ -187,10 +190,24 @@ function badgeGlyph(lang) {
   return known[lang] || lang.slice(0, 2).toUpperCase();
 }
 
-function renderCardShell(id, height, title, cmd, rightLabel, withCursor = false) {
+function renderPulseDot(cx, cy, color, r = 4) {
+  return `
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="1.2" opacity="0">
+    <animate attributeName="r" values="${r};${r + 5}" dur="2.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.65;0" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}">
+    <animate attributeName="opacity" values="1;0.45;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>`;
+}
+
+function renderCardShell(id, height, title, cmd, rightLabel, { withCursor = false, divider = true } = {}) {
   const titleX = 28;
   const cmdX = titleX + Math.ceil(title.length * 8.6) + 22;
+  const cmdW = Math.ceil(cmd.length * 7.35) + 10;
   const cursorX = cmdX + Math.ceil(cmd.length * 7.25) + 6;
+  const dotColor = rightLabel === 'online' ? T.online : T.accentBright;
+
   return `
   <defs>
     <radialGradient id="glow-${id}" cx="14%" cy="10%" r="55%">
@@ -198,6 +215,11 @@ function renderCardShell(id, height, title, cmd, rightLabel, withCursor = false)
       <stop offset="55%" stop-color="${T.accent}" stop-opacity="0.03"/>
       <stop offset="100%" stop-color="${T.bg}" stop-opacity="0"/>
     </radialGradient>
+    <clipPath id="type-${id}">
+      <rect x="${cmdX}" y="14" width="${cmdW}" height="24">
+        <animate attributeName="width" from="0" to="${cmdW}" dur="1.1s" fill="freeze"/>
+      </rect>
+    </clipPath>
     ${withCursor ? `<style>@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } } .cursor { animation: blink 1.1s steps(1, end) infinite; }</style>` : ''}
   </defs>
   <rect x="1" y="1" width="838" height="${height - 2}" rx="12" fill="${T.bg}" stroke="${T.border}" stroke-width="1.2"/>
@@ -205,11 +227,17 @@ function renderCardShell(id, height, title, cmd, rightLabel, withCursor = false)
   <rect x="1" y="14" width="3.5" height="${height - 28}" rx="1.75" fill="${T.accent}" fill-opacity="0.85"/>
 
   <text x="${titleX}" y="31" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="1.6" fill="${T.accent}">${esc(title)}</text>
-  <text x="${cmdX}" y="31" font-family="${MONO}" font-size="12" fill="${T.dim}">${esc(cmd)}</text>
-  ${withCursor ? `<rect class="cursor" x="${cursorX}" y="20" width="7" height="13" fill="${T.accent}"/>` : ''}
+  <text x="${cmdX}" y="31" clip-path="url(#type-${id})" font-family="${MONO}" font-size="12" fill="${T.dim}">${esc(cmd)}</text>
+  ${
+    withCursor
+      ? `<rect class="cursor" x="${cursorX}" y="20" width="7" height="13" fill="${T.accentBright}">
+    <animate attributeName="x" from="${cmdX}" to="${cursorX}" dur="1.1s" fill="freeze"/>
+  </rect>`
+      : ''
+  }
   <text x="796" y="31" text-anchor="end" font-family="${MONO}" font-size="11.5" fill="${T.muted}">${esc(rightLabel)}</text>
-  <circle cx="812" cy="27" r="4" fill="${T.accent}" fill-opacity="0.9"/>
-  <line x1="22" y1="46" x2="818" y2="46" stroke="${T.divider}" stroke-width="1"/>`;
+  ${renderPulseDot(812, 27, dotColor, 3.8)}
+  ${divider ? `<line x1="22" y1="46" x2="818" y2="46" stroke="${T.divider}" stroke-width="1"/>` : ''}`;
 }
 
 function renderAboutSvg(user, stats, avatarDataUri, latestRepoName) {
@@ -248,7 +276,7 @@ function renderAboutSvg(user, stats, avatarDataUri, latestRepoName) {
     .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="290" viewBox="0 0 840 290" role="img" aria-label="About ${esc(user.name || user.login)}">
-  ${renderCardShell('about', 190, '> ABOUT.SYS', `${user.login}@github:~$ neofetch`, 'online', true)}
+  ${renderCardShell('about', 190, '> ABOUT.SYS', `${user.login}@github:~$ neofetch`, 'online', { withCursor: true })}
   <defs>
     <clipPath id="avatar-clip"><rect x="698" y="64" width="102" height="102" rx="4"/></clipPath>
   </defs>
@@ -279,7 +307,12 @@ function renderDonut(edges, totalSize, cx, cy, r = 24) {
   const arcs = edges
     .map((e) => {
       const seg = (e.size / totalSize) * C;
-      const arc = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${esc(e.node.color || T.accent)}" stroke-width="6.5" stroke-dasharray="${seg.toFixed(2)} ${(C - seg).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"/>`;
+      const finalArray = `${seg.toFixed(2)} ${(C - seg).toFixed(2)}`;
+      const finalOffset = (-offset).toFixed(2);
+      const arc = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${esc(e.node.color || T.accent)}" stroke-width="6.5" stroke-dasharray="${finalArray}" stroke-dashoffset="${finalOffset}" transform="rotate(-90 ${cx} ${cy})">
+      <animate attributeName="stroke-dasharray" from="0 ${C.toFixed(2)}" to="${finalArray}" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+      <animate attributeName="stroke-dashoffset" from="0" to="${finalOffset}" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+    </circle>`;
       offset += seg;
       return arc;
     })
@@ -291,71 +324,78 @@ function renderDonut(edges, totalSize, cx, cy, r = 24) {
     <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="700" fill="${T.accentBright}">${topPct}%</text>`;
 }
 
-function renderProjectsSvg(repos) {
-  const shown = repos.slice(0, 4);
-  const rows = Math.max(1, Math.ceil(shown.length / 2));
-  const cardW = 388;
-  const cardH = 152;
-  const gapX = 18;
-  const gapY = 16;
-  const height = 66 + rows * cardH + (rows - 1) * gapY + 22;
+function renderProjectsHeaderSvg(totalCount) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="52" viewBox="0 0 840 52" role="img" aria-label="Featured Projects Header">
+  ${renderCardShell('projects-hdr', 52, '> PROJECTS.LIST', './projects.sh --open', `${totalCount} projects · click card`, { divider: false })}
+</svg>`;
+}
 
-  const cards = shown
-    .map((repo, i) => {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
-      const x = 23 + col * (cardW + gapX);
-      const y = 64 + row * (cardH + gapY);
+function renderSingleProjectSvg(repo, index) {
+  const cardW = 412;
+  const cardH = 156;
+  const edges = repo.languages?.edges || [];
+  const fallbackDesc = edges.length
+    ? `${edges.slice(0, 3).map((e) => e.node.name).join(' · ')} repository.`
+    : 'Public GitHub repository.';
+  const descLines = wrapLines(repo.description || fallbackDesc, 36, 2);
 
-      const edges = repo.languages?.edges || [];
-      const fallbackDesc = edges.length
-        ? `${edges.slice(0, 3).map((e) => e.node.name).join(' · ')} repository.`
-        : 'Public GitHub repository.';
-      const descLines = wrapLines(repo.description || fallbackDesc, 34, 2);
+  const topics = (repo.repositoryTopics?.nodes || []).map((t) => t.topic.name);
+  const pills = (topics.length ? topics : edges.map((e) => e.node.name.toLowerCase())).slice(0, 3);
 
-      const topics = (repo.repositoryTopics?.nodes || []).map((t) => t.topic.name);
-      const pills = (topics.length ? topics : edges.map((e) => e.node.name.toLowerCase())).slice(0, 3);
-
-      let pillX = 18;
-      const pillsSvg = pills
-        .map((tag) => {
-          const label = tag.length > 13 ? `${tag.slice(0, 12)}…` : tag;
-          const w = Math.max(40, label.length * 7.2 + 18);
-          if (pillX + w > 286) return '';
-          const el = `<g transform="translate(${pillX}, 100)">
-            <rect width="${w.toFixed(0)}" height="20" rx="10" fill="${T.pillBg}" stroke="${T.pillBorder}" stroke-width="1"/>
-            <text x="${(w / 2).toFixed(1)}" y="13.5" text-anchor="middle" font-family="${MONO}" font-size="10.5" fill="${T.accentBright}">${esc(label)}</text>
-          </g>`;
-          pillX += w + 6;
-          return el;
-        })
-        .join('');
-
-      const shortTitle = repo.name.length > 28 ? `${repo.name.slice(0, 27)}…` : repo.name;
-
-      return `
-    <g transform="translate(${x}, ${y})">
-      <rect width="${cardW}" height="${cardH}" rx="10" fill="${T.surface}" stroke="${T.border}" stroke-width="1.1"/>
-      <line x1="0" y1="30" x2="${cardW}" y2="30" stroke="${T.divider}" stroke-width="1"/>
-      <circle cx="15" cy="15" r="2.5" fill="${T.accent}"/>
-      <text x="24" y="19" font-family="${MONO}" font-size="11" fill="${T.muted}">${esc(shortTitle)}</text>
-      <circle cx="${cardW - 15}" cy="15" r="3.5" fill="${T.accent}" fill-opacity="0.85"/>
-
-      <text x="18" y="54" font-family="${MONO}" font-size="14.5" font-weight="700" fill="${T.text}">${esc(shortTitle)} <tspan fill="${T.accent}">_</tspan></text>
-      ${descLines.map((ln, li) => `<text x="18" y="${74 + li * 16}" font-family="${SANS}" font-size="12" fill="${T.body}">${esc(ln)}</text>`).join('')}
-
-      ${pillsSvg}
-
-      <text x="18" y="138" font-family="${MONO}" font-size="11" fill="${T.muted}">★ ${repo.stargazerCount}   updated ${esc(relativeTime(repo.pushedAt))}</text>
-
-      ${renderDonut(edges, repo.languages?.totalSize || 0, cardW - 44, 82, 24)}
-    </g>`;
+  let pillX = 18;
+  const pillsSvg = pills
+    .map((tag) => {
+      const label = tag.length > 13 ? `${tag.slice(0, 12)}…` : tag;
+      const w = Math.max(40, label.length * 7.2 + 18);
+      if (pillX + w > 304) return '';
+      const el = `<g transform="translate(${pillX}, 102)">
+        <rect width="${w.toFixed(0)}" height="20" rx="10" fill="${T.pillBg}" stroke="${T.pillBorder}" stroke-width="1"/>
+        <text x="${(w / 2).toFixed(1)}" y="13.5" text-anchor="middle" font-family="${MONO}" font-size="10.5" fill="${T.accentBright}">${esc(label)}</text>
+      </g>`;
+      pillX += w + 6;
+      return el;
     })
     .join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="${height}" viewBox="0 0 840 ${height}" role="img" aria-label="Featured Projects">
-  ${renderCardShell('projects', height, '> PROJECTS.LIST', './projects.sh --all', `${repos.length} projects`)}
-  ${cards}
+  const shortTitle = repo.name.length > 29 ? `${repo.name.slice(0, 28)}…` : repo.name;
+  const hasLive = Boolean(repo.homepageUrl?.trim());
+  const license = repo.licenseInfo?.spdxId && repo.licenseInfo.spdxId !== 'NOASSERTION' ? `  ·  ${repo.licenseInfo.spdxId}` : '';
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${cardW}" height="${cardH}" viewBox="0 0 ${cardW} ${cardH}" role="img" aria-label="${esc(repo.name)}">
+  <defs>
+    <radialGradient id="pglow-${index}" cx="14%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="${T.accent}" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="${T.bg}" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      .pcursor { animation: blink 1.2s steps(1, end) infinite; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="${cardW - 2}" height="${cardH - 2}" rx="11" fill="${T.bg}" stroke="${T.border}" stroke-width="1.2"/>
+  <rect x="1" y="1" width="${cardW - 2}" height="${cardH - 2}" rx="11" fill="url(#pglow-${index})"/>
+  <rect x="1" y="14" width="3" height="${cardH - 28}" rx="1.5" fill="${T.accent}" fill-opacity="0.8"/>
+
+  <line x1="12" y1="31" x2="${cardW - 12}" y2="31" stroke="${T.divider}" stroke-width="1"/>
+  <circle cx="18" cy="16" r="2.5" fill="${T.accent}"/>
+  <text x="27" y="20" font-family="${MONO}" font-size="11" fill="${T.muted}">./${esc(shortTitle)}</text>
+  ${
+    hasLive
+      ? `<text x="${cardW - 28}" y="20" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="${T.online}">live</text>
+         ${renderPulseDot(cardW - 17, 16, T.online, 3.2)}`
+      : `<text x="${cardW - 28}" y="20" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="${T.dim}">repo ↗</text>
+         <circle cx="${cardW - 17}" cy="16" r="3.2" fill="${T.accent}" fill-opacity="0.7"/>`
+  }
+
+  <text x="18" y="55" font-family="${MONO}" font-size="14.5" font-weight="700" fill="${T.text}">${esc(shortTitle)} <tspan class="pcursor" fill="${T.accentBright}">_</tspan></text>
+  ${descLines.map((ln, li) => `<text x="18" y="${75 + li * 16}" font-family="${SANS}" font-size="12" fill="${T.body}">${esc(ln)}</text>`).join('')}
+
+  ${pillsSvg}
+
+  <text x="18" y="140" font-family="${MONO}" font-size="11" fill="${T.muted}">★ ${repo.stargazerCount}  ·  updated ${esc(relativeTime(repo.pushedAt))}${esc(license)}</text>
+
+  ${renderDonut(edges, repo.languages?.totalSize || 0, cardW - 46, 85, 24)}
 </svg>`;
 }
 
@@ -379,7 +419,9 @@ function renderTechStackSvg(langs, iconMap = {}) {
       ${iconEl}
       <text x="64" y="4" font-family="${SANS}" font-size="14" font-weight="700" fill="${T.text}">${esc(l.name)}</text>
       <rect x="${trackX}" y="-7" width="${trackW}" height="14" rx="7" fill="${T.track}"/>
-      <rect x="${trackX}" y="-7" width="${fillW}" height="14" rx="7" fill="${esc(l.color)}"/>
+      <rect x="${trackX}" y="-7" width="${fillW}" height="14" rx="7" fill="${esc(l.color)}">
+        <animate attributeName="width" from="0" to="${fillW}" dur="0.85s" begin="${(idx * 0.1).toFixed(2)}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+      </rect>
       <text x="810" y="4" text-anchor="end" font-family="${MONO}" font-size="13" fill="${T.muted}">${l.pct}%</text>
     </g>`;
     })
@@ -436,31 +478,97 @@ function renderActivitySvg(calendar, streaks) {
 </svg>`;
 }
 
+function formatProviderName(provider) {
+  const map = {
+    INSTAGRAM: 'Instagram',
+    LINKEDIN: 'LinkedIn',
+    YOUTUBE: 'YouTube',
+    TWITTER: 'X / Twitter',
+    MASTODON: 'Mastodon',
+    REDDIT: 'Reddit',
+    TWITCH: 'Twitch',
+    BLUESKY: 'Bluesky',
+  };
+  return map[provider] || provider.charAt(0) + provider.slice(1).toLowerCase();
+}
+
 function renderReadme(user, repos) {
-  const repoLinks = repos
-    .slice(0, 4)
-    .map((r) => `<a href="${esc(r.url)}"><code>${esc(r.name)}</code></a>`)
-    .join(' · ');
+  const shown = repos.slice(0, 4);
+  const projectRows = [];
+  for (let i = 0; i < shown.length; i += 2) {
+    const pair = shown.slice(i, i + 2);
+    const rowHtml = pair
+      .map((r, idx) => {
+        const n = i + idx + 1;
+        return `<a href="${esc(r.url)}"><img src="./assets/project-${n}.svg" alt="${esc(r.name)}" width="49%" /></a>`;
+      })
+      .join('&nbsp;');
+    projectRows.push(`<p align="center">\n  ${rowHtml}\n</p>`);
+  }
+
+  const projectInspectorItems = shown
+    .map((r) => {
+      const edges = r.languages?.edges || [];
+      const total = r.languages?.totalSize || 0;
+      const langSummary = edges
+        .slice(0, 4)
+        .map((e) => `\`${e.node.name} ${total ? Math.max(1, Math.round((e.size / total) * 100)) : 0}%\``)
+        .join(' · ');
+      const liveLink = r.homepageUrl?.trim() ? ` · [**Live Demo ↗**](${r.homepageUrl.trim()})` : '';
+      const license = r.licenseInfo?.spdxId && r.licenseInfo.spdxId !== 'NOASSERTION' ? ` · \`${r.licenseInfo.spdxId}\`` : '';
+      const desc = r.description?.trim() || 'Public GitHub repository.';
+      return `- **[${r.name}](${r.url})**${liveLink}${license}\n  > ${desc}\n  > ${langSummary || '`code`'}`;
+    })
+    .join('\n\n');
+
+  const contactLines = [`- **GitHub:** [@${user.login}](https://github.com/${user.login})`];
+  if (user.websiteUrl?.trim()) {
+    const url = user.websiteUrl.trim().startsWith('http') ? user.websiteUrl.trim() : `https://${user.websiteUrl.trim()}`;
+    contactLines.push(`- **Website:** [${user.websiteUrl.trim()}](${url})`);
+  }
+  if (user.twitterUsername?.trim()) {
+    contactLines.push(`- **X / Twitter:** [@${user.twitterUsername.trim()}](https://x.com/${user.twitterUsername.trim()})`);
+  }
+  for (const s of user.socialAccounts?.nodes || []) {
+    if (s.url) {
+      contactLines.push(`- **${formatProviderName(s.provider)}:** [${s.displayName || s.url}](${s.url})`);
+    }
+  }
+  if (user.company?.trim()) contactLines.push(`- **Affiliation:** \`${user.company.trim()}\``);
+  if (user.location?.trim()) contactLines.push(`- **Location:** \`${user.location.trim()}\``);
+  contactLines.push(`- **Ping / Message:** [Open a GitHub Issue ↗](https://github.com/${user.login}/${user.login}/issues/new)`);
 
   return `<p align="center">
-  <img src="./assets/about.svg" alt="About ${esc(user.name || user.login)}" width="840" />
+  <img src="./assets/about.svg" alt="About ${esc(user.name || user.login)}" width="100%" />
 </p>
 
 <p align="center">
-  <img src="./assets/projects.svg" alt="Featured Projects" width="840" />
+  <img src="./assets/projects-header.svg" alt="Featured Projects" width="100%" />
+</p>
+
+${projectRows.join('\n')}
+
+<p align="center">
+  <img src="./assets/tech-stack.svg" alt="Tech Stack" width="100%" />
 </p>
 
 <p align="center">
-  <sub><code>&gt; open:</code> ${repoLinks}</sub>
+  <img src="./assets/activity.svg" alt="Contribution Activity" width="100%" />
 </p>
 
-<p align="center">
-  <img src="./assets/tech-stack.svg" alt="Tech Stack" width="840" />
-</p>
+<details>
+  <summary><code>&gt; ./inspect-projects.sh --verbose</code> — Detail Proyek &amp; Live Demo</summary>
 
-<p align="center">
-  <img src="./assets/activity.svg" alt="Contribution Activity" width="840" />
-</p>
+${projectInspectorItems}
+
+</details>
+
+<details>
+  <summary><code>&gt; ./connect.sh --links</code> — Kontak &amp; Sosial Media</summary>
+
+${contactLines.join('\n')}
+
+</details>
 `;
 }
 
@@ -524,15 +632,30 @@ function runSelfTest() {
   const sampleRepo = {
     name: 'Demo',
     description: 'LMS & Forum',
+    homepageUrl: 'https://demo.example.com',
     url: 'https://github.com/u/Demo',
     stargazerCount: 2,
     pushedAt: new Date().toISOString(),
+    licenseInfo: { spdxId: 'MIT' },
     repositoryTopics: { nodes: [] },
     languages: { totalSize: 100, edges: [{ size: 70, node: { name: 'TypeScript', color: '#3178c6' } }] },
   };
-  const svg = renderProjectsSvg([sampleRepo]);
-  assert.ok(svg.startsWith('<svg ') && svg.endsWith('</svg>'));
-  assert.ok(svg.includes('LMS &amp; Forum'));
+  const cardSvg = renderSingleProjectSvg(sampleRepo, 1);
+  assert.ok(cardSvg.startsWith('<svg ') && cardSvg.endsWith('</svg>'));
+  assert.ok(cardSvg.includes('LMS &amp; Forum'));
+  assert.ok(cardSvg.includes('>live<'));
+  assert.ok(cardSvg.includes('<animate attributeName="stroke-dasharray"'));
+
+  const hdrSvg = renderProjectsHeaderSvg(4);
+  assert.ok(hdrSvg.includes('<animate attributeName="width"'));
+
+  const readme = renderReadme(
+    { login: 'u', name: 'User', company: 'Unilak', location: 'ID', socialAccounts: { nodes: [{ provider: 'INSTAGRAM', url: 'https://instagram.com/x', displayName: '@x' }] } },
+    [sampleRepo]
+  );
+  assert.ok(readme.includes('<a href="https://github.com/u/Demo"><img src="./assets/project-1.svg"'));
+  assert.ok(readme.includes('<details>'));
+  assert.ok(readme.includes('Live Demo ↗'));
   console.log('Self-test passed.');
 }
 
@@ -554,6 +677,7 @@ async function main() {
 
   const user = payload.data.user;
   const repos = user.repositories.nodes.filter((r) => r.name.toLowerCase() !== user.login.toLowerCase());
+  const shownRepos = repos.slice(0, 4);
   const cc = user.contributionsCollection;
   const streaks = computeStreaks(cc.contributionCalendar.weeks);
   const stars = repos.reduce((sum, r) => sum + r.stargazerCount, 0);
@@ -570,13 +694,17 @@ async function main() {
     fetchTechIcons(langs),
   ]);
 
+  rmSync('assets', { recursive: true, force: true });
   mkdirSync('assets', { recursive: true });
   writeFileSync('assets/about.svg', renderAboutSvg(user, stats, avatarDataUri, repos[0]?.name));
-  writeFileSync('assets/projects.svg', renderProjectsSvg(repos));
+  writeFileSync('assets/projects-header.svg', renderProjectsHeaderSvg(repos.length));
+  shownRepos.forEach((repo, i) => {
+    writeFileSync(`assets/project-${i + 1}.svg`, renderSingleProjectSvg(repo, i + 1));
+  });
   writeFileSync('assets/tech-stack.svg', renderTechStackSvg(langs, iconMap));
   writeFileSync('assets/activity.svg', renderActivitySvg(cc.contributionCalendar, streaks));
   writeFileSync('README.md', renderReadme(user, repos));
-  console.log(`Generated 4 unified SVGs + README.md for ${user.login}`);
+  console.log(`Generated ${4 + shownRepos.length} interactive SVGs + README.md for ${user.login}`);
 }
 
 main().catch((err) => {
