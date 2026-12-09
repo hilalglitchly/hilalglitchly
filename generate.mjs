@@ -6,21 +6,21 @@ const USERNAME = process.env.GITHUB_USERNAME || 'hilalglitchly';
 const MONO = "'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace";
 const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 
-// Unified Terminal / Neofetch CLI palette
+// Unified Terminal / Neofetch CLI palette (Monochrome Gray)
 const T = {
-  bg: '#0d1117',
-  surface: '#0b1016',
-  border: '#1f3329',
-  divider: '#182920',
-  accent: '#3fb950',
-  accentBright: '#56d364',
-  pillBg: '#102419',
-  pillBorder: '#234a34',
-  track: '#18222c',
-  text: '#f0f6fc',
-  body: '#c9d1d9',
-  muted: '#8b949e',
-  dim: '#6e7681',
+  bg: '#111316',
+  surface: '#171a1f',
+  border: '#2e333b',
+  divider: '#23272e',
+  accent: '#9ca3af',
+  accentBright: '#e5e7eb',
+  pillBg: '#1e2228',
+  pillBorder: '#383e48',
+  track: '#22262d',
+  text: '#f3f4f6',
+  body: '#d1d5db',
+  muted: '#9ca3af',
+  dim: '#6b7280',
 };
 
 const QUERY = `
@@ -259,7 +259,7 @@ function renderAboutSvg(user, stats, avatarDataUri, latestRepoName) {
 
   <!-- Terminal-framed Avatar -->
   <rect x="692" y="58" width="114" height="114" rx="6" fill="${T.surface}" stroke="${T.accent}" stroke-width="1.6"/>
-  <rect x="696" y="62" width="106" height="106" rx="4" fill="#161b22" stroke="${T.border}" stroke-width="1"/>
+  <rect x="696" y="62" width="106" height="106" rx="4" fill="${T.track}" stroke="${T.border}" stroke-width="1"/>
   ${avatarDataUri ? `<image href="${avatarDataUri}" x="698" y="64" width="102" height="102" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)"/>` : ''}
 
   <!-- Unified Stats Strip -->
@@ -394,11 +394,11 @@ function renderTechStackSvg(langs, iconMap = {}) {
 function renderActivitySvg(calendar, streaks) {
   const weeks = calendar.weeks.slice(-26);
   const levelColors = {
-    NONE: '#161b22',
-    FIRST_QUARTILE: '#0e4429',
-    SECOND_QUARTILE: '#006d32',
-    THIRD_QUARTILE: '#26a641',
-    FOURTH_QUARTILE: '#39d353',
+    NONE: '#1b1f25',
+    FIRST_QUARTILE: '#393f48',
+    SECOND_QUARTILE: '#5e6673',
+    THIRD_QUARTILE: '#8f98a6',
+    FOURTH_QUARTILE: '#d1d5db',
   };
 
   const cell = 14;
@@ -411,7 +411,7 @@ function renderActivitySvg(calendar, streaks) {
       w.contributionDays.map((d, di) => {
         const x = startX + wi * (cell + gap);
         const y = startY + di * (cell + gap);
-        const fill = levelColors[d.contributionLevel] || '#161b22';
+        const fill = levelColors[d.contributionLevel] || levelColors.NONE;
         return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}"><title>${esc(d.date)}: ${d.contributionCount}</title></rect>`;
       })
     )
