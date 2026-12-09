@@ -395,10 +395,10 @@ function renderActivitySvg(calendar, streaks) {
   const weeks = calendar.weeks.slice(-26);
   const levelColors = {
     NONE: '#1b1f25',
-    FIRST_QUARTILE: '#393f48',
-    SECOND_QUARTILE: '#5e6673',
-    THIRD_QUARTILE: '#8f98a6',
-    FOURTH_QUARTILE: '#d1d5db',
+    FIRST_QUARTILE: '#0e4429',
+    SECOND_QUARTILE: '#006d32',
+    THIRD_QUARTILE: '#26a641',
+    FOURTH_QUARTILE: '#39d353',
   };
 
   const cell = 14;
