@@ -26,7 +26,7 @@
 
 - **[Unilak-Mart](https://github.com/hilalglitchly/Unilak-Mart)** · [**Live Demo ↗**](https://unilak-mart.vercel.app) · `MIT`
   > Unilak Mart — Campus marketplace & student UMKM storefront for Universitas Lancang Kuning (Unilak).
-  > `TypeScript 86%` · `PLpgSQL 9%` · `CSS 4%` · `JavaScript 2%`
+  > `TypeScript 86%` · `PLpgSQL 8%` · `CSS 3%` · `JavaScript 2%`
 
 - **[SI_E-Learning_Programming](https://github.com/hilalglitchly/SI_E-Learning_Programming)** · [**Live Demo ↗**](https://si-elearning-programming-production.up.railway.app/) · `MIT`
   > E-FORVM — Full-stack Laravel 12 LMS, Reddit-style programming forum, Midtrans Snap Pro subscriptions, and mobile-first PWA. Built for the Software Engineering Project (Proyek Perangkat Lunak) course at Universitas Lancang Kuning.
