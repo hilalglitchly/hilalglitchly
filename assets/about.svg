@@ -37,8 +37,8 @@
   </defs>
 
   <text x="28" y="95" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" font-weight="800" fill="#f3f4f6">Muhamad Hilal Akram Asurus</text>
-  <text x="28" y="125" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" fill="#d1d5db">Professional Larp. Working on Unilak-Mart right now.</text>
-  <text x="28" y="160" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="12" fill="#9ca3af">Indonesia  ·  Universitas Lancang Kuning  ·  2 followers  ·  4 repositories</text>
+  <text x="28" y="125" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" fill="#d1d5db">Professional Larp. Working on Project-CCCAA7P right now.</text>
+  <text x="28" y="160" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="12" fill="#9ca3af">Indonesia  ·  Universitas Lancang Kuning  ·  2 followers  ·  5 repositories</text>
 
   <!-- Terminal-framed Avatar -->
   <rect x="692" y="58" width="114" height="114" rx="6" fill="#171a1f" stroke="#9ca3af" stroke-width="1.6"/>
@@ -50,7 +50,7 @@
   <rect x="1" y="216" width="3.5" height="60" rx="1.75" fill="#9ca3af" fill-opacity="0.85"/>
   
     <g transform="translate(36, 216)">
-      <text x="0" y="32" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="27" font-weight="700" fill="#f3f4f6">139</text>
+      <text x="0" y="32" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="27" font-weight="700" fill="#f3f4f6">144</text>
       <text x="0" y="54" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" letter-spacing="1.4" fill="#9ca3af">COMMITS</text>
     </g>
     <g transform="translate(236, 216)">
@@ -62,7 +62,7 @@
       <text x="0" y="54" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" letter-spacing="1.4" fill="#9ca3af">STARS</text>
     </g>
     <g transform="translate(636, 216)">
-      <text x="0" y="32" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="27" font-weight="700" fill="#f3f4f6">5D</text>
+      <text x="0" y="32" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="27" font-weight="700" fill="#f3f4f6">6D</text>
       <text x="0" y="54" font-family="'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="11" letter-spacing="1.4" fill="#9ca3af">BEST STREAK</text>
     </g>
 </svg>

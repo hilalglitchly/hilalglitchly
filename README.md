@@ -7,10 +7,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/hilalglitchly/Unilak-Mart"><img src="./assets/project-1.svg" alt="Unilak-Mart" width="49%" /></a>&nbsp;<a href="https://github.com/hilalglitchly/SI_E-Learning_Programming"><img src="./assets/project-2.svg" alt="SI_E-Learning_Programming" width="49%" /></a>
+  <a href="https://github.com/hilalglitchly/Project-CCCAA7P"><img src="./assets/project-1.svg" alt="Project-CCCAA7P" width="49%" /></a>&nbsp;<a href="https://github.com/hilalglitchly/Unilak-Mart"><img src="./assets/project-2.svg" alt="Unilak-Mart" width="49%" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/hilalglitchly/Lightweight-Bookmark"><img src="./assets/project-3.svg" alt="Lightweight-Bookmark" width="49%" /></a>&nbsp;<a href="https://github.com/hilalglitchly/Tugas-Mongodb-v1"><img src="./assets/project-4.svg" alt="Tugas-Mongodb-v1" width="49%" /></a>
+  <a href="https://github.com/hilalglitchly/SI_E-Learning_Programming"><img src="./assets/project-3.svg" alt="SI_E-Learning_Programming" width="49%" /></a>&nbsp;<a href="https://github.com/hilalglitchly/Lightweight-Bookmark"><img src="./assets/project-4.svg" alt="Lightweight-Bookmark" width="49%" /></a>
 </p>
 
 <p align="center">
@@ -24,6 +24,10 @@
 <details>
   <summary><code>&gt; ./inspect-projects.sh --verbose</code> — Detail Proyek &amp; Live Demo</summary>
 
+- **[Project-CCCAA7P](https://github.com/hilalglitchly/Project-CCCAA7P)**
+  > G-Helper like for Clevo Model Laptops
+  > `C# 100%`
+
 - **[Unilak-Mart](https://github.com/hilalglitchly/Unilak-Mart)** · [**Live Demo ↗**](https://unilak-mart.vercel.app) · `MIT`
   > Unilak Mart — Campus marketplace & student UMKM storefront for Universitas Lancang Kuning (Unilak).
   > `TypeScript 86%` · `PLpgSQL 8%` · `CSS 3%` · `JavaScript 2%`
@@ -35,10 +39,6 @@
 - **[Lightweight-Bookmark](https://github.com/hilalglitchly/Lightweight-Bookmark)** · `MIT`
   > Lightweight Bookmark — A fast, minimal, keyboard-first Manifest V3 bookmark manager for Chromium browsers
   > `JavaScript 69%` · `CSS 22%` · `HTML 9%`
-
-- **[Tugas-Mongodb-v1](https://github.com/hilalglitchly/Tugas-Mongodb-v1)**
-  > Public GitHub repository.
-  > `HTML 58%` · `JavaScript 41%` · `Dockerfile 1%`
 
 </details>
 
