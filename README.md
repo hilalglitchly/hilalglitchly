@@ -24,9 +24,9 @@
 <details>
   <summary><code>&gt; ./inspect-projects.sh --verbose</code> — Detail Proyek &amp; Live Demo</summary>
 
-- **[Project-CCCAA7P](https://github.com/hilalglitchly/Project-CCCAA7P)**
+- **[Project-CCCAA7P](https://github.com/hilalglitchly/Project-CCCAA7P)** · `MIT`
   > G-Helper like for Clevo Model Laptops
-  > `C# 100%`
+  > `C# 98%` · `PowerShell 2%`
 
 - **[Unilak-Mart](https://github.com/hilalglitchly/Unilak-Mart)** · [**Live Demo ↗**](https://unilak-mart.vercel.app) · `MIT`
   > Unilak Mart — Campus marketplace & student UMKM storefront for Universitas Lancang Kuning (Unilak).
